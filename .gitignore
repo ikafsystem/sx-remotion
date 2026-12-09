@@ -5,3 +5,9 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Never commit rendered videos or delivery ZIPs — they bloat the repo.
+# Renders (out/*.mp4, ~90 MB each) are shared via Drive/chat, not git.
+# ZIPs only duplicate files that are already extracted in the repo.
+*.mp4
+*.zip
