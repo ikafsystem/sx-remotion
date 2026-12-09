@@ -10,9 +10,12 @@ export type SubtitleCardProps = {
 };
 
 /**
- * Fixed bar at y=1000..1100, directly above the chibi (top at y=1140).
- * Accent and text direction follow the character's side. Font size steps down
- * once so the longest line still fits in two lines inside the 100px bar.
+ * Fixed bar at y=1080..1180, directly above the chibi (top at y=1240).
+ * Width 860 (left 60, right edge x=920) — narrowed after real-YouTube
+ * layout QC 2026-12-09: at width 960 the right edge (x=1020) touched the
+ * right-rail icons. Accent and text direction follow the character's side.
+ * Font size steps down once so the longest line still fits in two lines
+ * inside the 100px bar.
  */
 export const SubtitleCard: React.FC<SubtitleCardProps> = ({
   text,
@@ -41,9 +44,9 @@ export const SubtitleCard: React.FC<SubtitleCardProps> = ({
     <div
       style={{
         position: "absolute",
-        top: 1000,
+        top: 1080,
         left: 60,
-        width: 960,
+        width: 860,
         height: 100,
         zIndex: 7,
         display: "flex",

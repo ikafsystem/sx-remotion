@@ -14,9 +14,12 @@ export type ChibiCharacterProps = {
 };
 
 /**
- * 300px chibi, bottom edge at y=1440 (480px from the bottom) so the Shorts UI
- * never covers it. Idles on its own (bob + tilt) so the character keeps moving
- * independently of the scene art.
+ * 300px chibi, bottom edge at y=1540 (380px from the bottom) — lowered after
+ * real-YouTube layout QC 2026-12-09: at y=1440 there was still a big empty
+ * gap above the Shorts UI (@handle/title). Idles on its own (bob + tilt) so
+ * the character keeps moving independently of the scene art.
+ * Right side is 150px from the edge (not 48) so it never touches the
+ * right rail (Like/Comment/Share). Left side stays at 48px.
  */
 export const ChibiCharacter: React.FC<ChibiCharacterProps> = ({
   src,
@@ -40,9 +43,9 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = ({
     <div
       style={{
         position: "absolute",
-        bottom: 480,
+        bottom: 380,
         left: side === "left" ? 48 : undefined,
-        right: side === "right" ? 48 : undefined,
+        right: side === "right" ? 150 : undefined,
         height: 300,
         display: "flex",
         alignItems: "flex-end",

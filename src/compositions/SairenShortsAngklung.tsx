@@ -13,6 +13,7 @@ import {
 import { ChibiCharacter } from "../components/angklung/ChibiCharacter";
 import { SceneCanvas } from "../components/angklung/SceneCanvas";
 import { SubtitleCard } from "../components/angklung/SubtitleCard";
+import { SubscribeArrow } from "../components/angklung/SubscribeArrow";
 import { FPS, SCENES, type SceneData } from "../data/angklung";
 
 export type SceneTiming = {
@@ -96,6 +97,9 @@ const Scene: React.FC<{ scene: SceneData; timing: SceneTiming }> = ({
         src={staticFile(`assets/chibi/${scene.expressionFile}`)}
         side={scene.chibiSide}
       />
+      {scene.id === 7 ? (
+        <SubscribeArrow sceneDurationInFrames={timing.durationInFrames} />
+      ) : null}
       <Audio name={`Narasi ${scene.id}`} src={staticFile(scene.audio)} />
     </Sequence>
   );
