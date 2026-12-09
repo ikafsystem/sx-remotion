@@ -11,6 +11,24 @@
 
 Welcome to your Remotion project!
 
+## SairenShortsGitar
+
+YouTube Shorts on the history of the guitar, in Indonesian.
+
+- Composition id: `SairenShortsGitar`
+- 1080x1920, 30 fps, 1350 frames (45 s)
+- 7 scenes, currently placeholders with replayed entrances
+
+Layout pieces:
+
+- `src/theme.ts` — palette and safe-area measurements
+- `src/SairenShortsGitar.tsx` — scene track, timings, and copy
+- `src/scenes/SceneFrame.tsx` — kicker, headline, red rule, subtitle bar, chibi slot
+- `src/components/SubtitleBar.tsx` — long white bar, black bold text, red accent
+- `src/components/Chibi.tsx` — fixed 480 px slot, 350 px above the bottom edge
+- `src/components/Background.tsx` — animated dark-red motion backdrop
+- `public/chibi/` — drop the 3D character renders here
+
 ## Commands
 
 **Install Dependencies**
