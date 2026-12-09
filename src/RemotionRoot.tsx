@@ -16,10 +16,15 @@ import {
   SairenShortsKucing,
   calculateMetadata as calculateKucingMetadata,
 } from "./compositions/SairenShortsKucing";
+import {
+  SairenShortsSayuran,
+  calculateMetadata as calculateSayuranMetadata,
+} from "./compositions/SairenShortsSayuran";
 import { FPS } from "./data/guitar";
 import { FPS as ANGKUNG_FPS } from "./data/angklung";
 import { FPS as QUEEN_FPS } from "./data/queen";
 import { FPS as KUCING_FPS } from "./data/kucing";
+import { FPS as SAYURAN_FPS } from "./data/sayuran";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -58,6 +63,15 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         fps={KUCING_FPS}
         calculateMetadata={calculateKucingMetadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsSayuran"
+        component={SairenShortsSayuran}
+        width={1080}
+        height={1920}
+        fps={SAYURAN_FPS}
+        calculateMetadata={calculateSayuranMetadata}
         defaultProps={{ timings: [] }}
       />
     </>
