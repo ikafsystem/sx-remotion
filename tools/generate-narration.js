@@ -28,10 +28,12 @@
  *     ELEVENLABS_API_KEYS=sk_aaa,sk_bbb,sk_ccc
  *   Script otomatis pindah ke key berikutnya kalau kuota satu key habis
  *   (atau key-nya tidak bisa dipakai), lalu melanjutkan scene yang sama.
- *   Catatan: tiap akun harus sudah menambahkan voice Safure ke library-nya
- *   (Voice Library → Add to my voices), karena script mencari voice
- *   berdasarkan nama di tiap akun. Satu akun Free = 10.000 karakter/bulan
- *   ≈ 12 video; 3 akun ≈ 36 video; 5 akun ≈ 60 video.
+ *   Catatan: script mencari voice berdasarkan nama di tiap akun, jadi tiap
+ *   akun harus sudah menambahkan voice Safure ke library-nya (Voice Library
+ *   → Add to my voices). Kalau nama tidak ketemu (misal voice belum
+ *   ditambahkan di akun itu), isi "voice_id" di narration.json — script
+ *   langsung memakai ID itu tanpa lookup nama. Satu akun Free = 10.000
+ *   karakter/bulan ≈ 12 video; 3 akun ≈ 36 video; 5 akun ≈ 60 video.
  *
  * OPSI:
  *   --dry-run   Cek manifest + hitung karakter tanpa memanggil API
@@ -43,7 +45,8 @@
  *   1 video ≈ 700-900 karakter, sama seperti generate manual.
  * - Voice dicari berdasarkan nama di manifest ("Safure"). Kalau tidak
  *   ketemu di akunmu, script berhenti SEBELUM generate apa pun dan
- *   menampilkan pesan yang jelas.
+ *   menampilkan pesan yang jelas. Alternatif: isi "voice_id" di manifest,
+ *   script langsung memakai ID itu tanpa lookup nama.
  * - Kalau paketmu Free, ada dua batasan API (per dokumentasi ElevenLabs):
  *   (a) voice dari Voice Library (seperti Safure) mungkin butuh paket
  *   Creator ke atas; (b) paket Free tidak termasuk lisensi komersial.
@@ -186,6 +189,8 @@ async function main() {
   const scenes = manifest.scenes || [];
   if (scenes.length === 0) die("narration.json tidak berisi scene apa pun.");
   const voiceName = manifest.voice || "Safure";
+  // Kalau manifest berisi voice_id, pakai ID itu langsung tanpa lookup nama.
+  const voiceIdFromManifest = (manifest.voice_id || "").trim() || null;
   const model = manifest.model || DEFAULT_MODEL;
   const settings = manifest.voice_settings || {
     stability: 0.5,
@@ -197,7 +202,11 @@ async function main() {
 
   const totalChars = scenes.reduce((n, s) => n + (s.text || "").length, 0);
   console.log(`\nProject ${project} — ${scenes.length} scene, ${totalChars} karakter total`);
-  console.log(`Voice: ${voiceName} | Model: ${model}`);
+  console.log(
+    voiceIdFromManifest
+      ? `Voice: ${voiceName} (ID: ${voiceIdFromManifest}, tanpa lookup nama) | Model: ${model}`
+      : `Voice: ${voiceName} | Model: ${model}`,
+  );
   console.log(
     `Settings: stability ${settings.stability}, similarity ${settings.similarity_boost}, style ${settings.style}, speed ${settings.speed}`,
   );
@@ -220,24 +229,33 @@ async function main() {
   }
   console.log(`Key tersedia: ${keys.length} (dipakai berurutan kalau ada yang habis)`);
 
-  // Cari key pertama yang punya voice ini. Voice dicari per akun karena
-  // tiap akun Free harus menambahkan Safure ke library-nya sendiri.
-  let keyIdx = -1;
+  // Tentukan voice: kalau manifest berisi voice_id, pakai ID itu langsung
+  // tanpa lookup nama. Kalau tidak, cari key pertama yang punya voice ini
+  // (voice dicari per akun karena tiap akun Free harus menambahkan Safure
+  // ke library-nya sendiri).
+  let keyIdx = 0;
   let voice = null;
-  for (let i = 0; i < keys.length; i++) {
-    const v = await lookupVoice(keys[i], voiceName);
-    if (v) {
-      keyIdx = i;
-      voice = v;
-      break;
-    }
-  }
-  if (!voice) {
-    die(
-      `Voice "${voiceName}" tidak ketemu di ${keys.length === 1 ? "akunmu" : `satu pun dari ${keys.length} akunmu`}.\nTambahkan dulu voice itu ke library akunmu lewat website ElevenLabs\n(Voice Library → Add to my voices), lalu coba lagi.\nKalau voice library diblokir lewat API di paket Free, script akan\nmemberi error 422 saat generate — itu batasan paket, bukan bug script.`,
+  if (voiceIdFromManifest) {
+    voice = { name: voiceName, voice_id: voiceIdFromManifest };
+    console.log(
+      `Voice ID dari manifest: ${voiceIdFromManifest} — langsung dipakai tanpa lookup nama`,
     );
+  } else {
+    for (let i = 0; i < keys.length; i++) {
+      const v = await lookupVoice(keys[i], voiceName);
+      if (v) {
+        keyIdx = i;
+        voice = v;
+        break;
+      }
+    }
+    if (!voice) {
+      die(
+        `Voice "${voiceName}" tidak ketemu di ${keys.length === 1 ? "akunmu" : `satu pun dari ${keys.length} akunmu`}.\nTambahkan dulu voice itu ke library akunmu lewat website ElevenLabs\n(Voice Library → Add to my voices), lalu coba lagi.\nAtau isi "voice_id" di narration.json supaya script memakai ID voice\nlangsung tanpa lookup nama.\nKalau voice library diblokir lewat API di paket Free, script akan\nmemberi error 422 saat generate — itu batasan paket, bukan bug script.`,
+      );
+    }
+    console.log(`Voice ketemu: ${voice.name} (${voice.voice_id}) — mulai dengan key #${keyIdx + 1}`);
   }
-  console.log(`Voice ketemu: ${voice.name} (${voice.voice_id}) — mulai dengan key #${keyIdx + 1}`);
 
   const audioDir = path.join(projectDir, "audio");
   fs.mkdirSync(audioDir, { recursive: true });
@@ -268,13 +286,21 @@ async function main() {
           console.log(`\n    Key #${keyIdx + 1} ${reason}, pindah key...`);
           // Cari key berikutnya yang punya voice ini.
           let moved = false;
-          for (let j = keyIdx + 1; j < keys.length; j++) {
-            const v = await lookupVoice(keys[j], voiceName);
-            if (v) {
-              keyIdx = j;
-              voice = v;
+          if (voiceIdFromManifest) {
+            // Voice ID sudah pasti — pindah key saja, tanpa lookup nama.
+            if (keyIdx + 1 < keys.length) {
+              keyIdx = keyIdx + 1;
               moved = true;
-              break;
+            }
+          } else {
+            for (let j = keyIdx + 1; j < keys.length; j++) {
+              const v = await lookupVoice(keys[j], voiceName);
+              if (v) {
+                keyIdx = j;
+                voice = v;
+                moved = true;
+                break;
+              }
             }
           }
           if (!moved) {
