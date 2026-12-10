@@ -2,10 +2,16 @@ import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 
 /**
- * RankBadge — big rank number badge for the Ranking format (K03).
+ * RankBadge — round rank number badge for the Ranking format (K03).
  * Rendered as Remotion text, never baked into the hero image, so the
- * color stays consistent and can be animated. Position mirrors the quiz
- * card (top 220) to stay clear of the top YouTube UI.
+ * color stays consistent and can be animated.
+ *
+ * REVISI 2026-12-10 (Sairen, setelah lihat hasil render): badge lama
+ * terlalu lebar (840x190) dan menutupi hero — viewer langsung skip karena
+ * banyak alat musik yang bentuknya tidak mereka kenal, jadi pesan tidak
+ * tersampaikan. Badge baru BULAT, kecil (200px), di kiri, tepi kirinya
+ * sejajar dengan margin kiri subtitle bar (left 60), posisi atas tetap
+ * top 220 supaya jauh dari UI bawah YouTube.
  *
  * Colors are per-rank (Sairen's decision 2026-12-10): #5 blue, #4 teal,
  * #3 orange, #2 red (brand), #1 gold. White bold text on all of them.
@@ -31,14 +37,14 @@ export const RankBadge: React.FC<{
         position: "absolute",
         top: 220,
         left: 60,
-        width: 840,
-        height: 190,
+        width: 200,
+        height: 200,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: color,
         border: "8px solid white",
-        borderRadius: 48,
+        borderRadius: "50%",
         boxShadow: "0 12px 40px rgba(0,0,0,0.45)",
         opacity,
         transform: `scale(${scale})`,
@@ -47,7 +53,7 @@ export const RankBadge: React.FC<{
       <span
         style={{
           color: "white",
-          fontSize: 130,
+          fontSize: 110,
           fontWeight: 900,
           fontFamily: "Arial, sans-serif",
           lineHeight: 1,
