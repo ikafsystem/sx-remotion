@@ -148,12 +148,19 @@ async function generateOne(apiKey, voiceId, scene, model, settings, outPath) {
         body.toLowerCase().includes("quota");
       throw err;
     }
+    // Bukan 401: lempar error supaya ditangani di main() — jangan panggil
+    // die()/process.exit dari dalam alur fetch async (di Windows itu
+    // memicu assertion crash libuv setelah pesan error tercetak).
     let hint = body.slice(0, 500);
     if (res.status === 422) {
       hint +=
-        "\n\nKemungkinan: voice/model ini tidak tersedia di paketmu lewat API\n(misal voice library di paket Free butuh Creator ke atas).";
+        "\n\nKemungkinan: voice/model ini tidak tersedia di paketmu lewat API\n(misal voice library di paket Free — butuh paket berbayar, Starter sudah cukup).";
     }
-    die(`Gagal generate ${scene.file} (HTTP ${res.status})\n${hint}`);
+    if (res.status === 402) {
+      hint +=
+        "\n\nArtinya: voice library tidak bisa dipakai lewat API di paket Free.\nSolusi: generate manual di website, atau upgrade ke Starter.";
+    }
+    throw new Error(`Gagal generate ${scene.file} (HTTP ${res.status})\n${hint}`);
   }
 
   const buf = Buffer.from(await res.arrayBuffer());
