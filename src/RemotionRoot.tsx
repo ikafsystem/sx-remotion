@@ -36,6 +36,10 @@ import {
   SairenShortsKuis4,
   calculateMetadata as calculateKuis4Metadata,
 } from "./compositions/SairenShortsKuis4";
+import {
+  SairenShortsRanking1,
+  calculateMetadata as calculateRanking1Metadata,
+} from "./compositions/SairenShortsRanking1";
 import { FPS } from "./data/guitar";
 import { FPS as ANGKUNG_FPS } from "./data/angklung";
 import { FPS as QUEEN_FPS } from "./data/queen";
@@ -45,6 +49,7 @@ import { FPS as KUIS1_FPS } from "./data/kuis1";
 import { FPS as KUIS2_FPS } from "./data/kuis2";
 import { FPS as KUIS3_FPS } from "./data/kuis3";
 import { FPS as KUIS4_FPS } from "./data/kuis4";
+import { FPS as RANKING1_FPS } from "./data/ranking1";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -128,6 +133,15 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         fps={KUIS4_FPS}
         calculateMetadata={calculateKuis4Metadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsRanking1"
+        component={SairenShortsRanking1}
+        width={1080}
+        height={1920}
+        fps={RANKING1_FPS}
+        calculateMetadata={calculateRanking1Metadata}
         defaultProps={{ timings: [] }}
       />
     </>
