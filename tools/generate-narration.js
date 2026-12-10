@@ -23,6 +23,16 @@
  *   5. File MP3 langsung tersimpan di public\projects\<N>\audio\
  *      (narration-01.mp3 dst). Tinggal git add / commit / push seperti biasa.
  *
+ * MULTI-AKUN (opsional, untuk akun Free):
+ *   Kalau pakai beberapa akun Free, isi .env dengan daftar key dipisah koma:
+ *     ELEVENLABS_API_KEYS=sk_aaa,sk_bbb,sk_ccc
+ *   Script otomatis pindah ke key berikutnya kalau kuota satu key habis
+ *   (atau key-nya tidak bisa dipakai), lalu melanjutkan scene yang sama.
+ *   Catatan: tiap akun harus sudah menambahkan voice Safure ke library-nya
+ *   (Voice Library → Add to my voices), karena script mencari voice
+ *   berdasarkan nama di tiap akun. Satu akun Free = 10.000 karakter/bulan
+ *   ≈ 12 video; 3 akun ≈ 36 video; 5 akun ≈ 60 video.
+ *
  * OPSI:
  *   --dry-run   Cek manifest + hitung karakter tanpa memanggil API
  *               (tidak makan kredit, tidak butuh key).
@@ -33,7 +43,7 @@
  *   1 video ≈ 700-900 karakter, sama seperti generate manual.
  * - Voice dicari berdasarkan nama di manifest ("Safure"). Kalau tidak
  *   ketemu di akunmu, script berhenti SEBELUM generate apa pun dan
- *   menampilkan daftar voice yang tersedia di akunmu.
+ *   menampilkan pesan yang jelas.
  * - Kalau paketmu Free, ada dua batasan API (per dokumentasi ElevenLabs):
  *   (a) voice dari Voice Library (seperti Safure) mungkin butuh paket
  *   Creator ke atas; (b) paket Free tidak termasuk lisensi komersial.
@@ -71,28 +81,41 @@ function loadEnvFile(cwd) {
   return out;
 }
 
-async function apiJson(url, apiKey) {
-  const res = await fetch(url, { headers: { "xi-api-key": apiKey } });
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    die(`API error ${res.status} saat GET ${url}\n${body.slice(0, 500)}`);
-  }
-  return res.json();
+// Kumpulkan semua API key: ELEVENLABS_API_KEYS (dipisah koma) + ELEVENLABS_API_KEY.
+// Urutan dipertahankan, duplikat dibuang. Key tidak pernah dicetak ke layar.
+function collectKeys(env) {
+  const keys = [];
+  const add = (v) => {
+    if (!v) return;
+    for (const k of String(v).split(",")) {
+      const t = k.trim();
+      if (t && !keys.includes(t)) keys.push(t);
+    }
+  };
+  add(process.env.ELEVENLABS_API_KEYS || env.ELEVENLABS_API_KEYS);
+  add(process.env.ELEVENLABS_API_KEY || env.ELEVENLABS_API_KEY);
+  return keys;
 }
 
-async function findVoiceId(apiKey, voiceName) {
-  const data = await apiJson(`${API_BASE}/voices`, apiKey);
-  const voices = data.voices || [];
-  const exact = voices.find(
-    (v) => v.name && v.name.toLowerCase() === voiceName.toLowerCase(),
+// Cari voice berdasarkan nama di SATU akun. Mengembalikan voice object atau null
+// (null kalau key salah, kuota habis, atau voice tidak ada di akun itu).
+async function lookupVoice(apiKey, voiceName) {
+  let res;
+  try {
+    res = await fetch(`${API_BASE}/voices`, {
+      headers: { "xi-api-key": apiKey },
+    });
+  } catch {
+    return null;
+  }
+  if (!res.ok) return null;
+  const data = await res.json().catch(() => null);
+  const voices = (data && data.voices) || [];
+  return (
+    voices.find(
+      (v) => v.name && v.name.toLowerCase() === voiceName.toLowerCase(),
+    ) || null
   );
-  if (exact) return exact;
-  console.error(`\nVoice "${voiceName}" tidak ketemu di akunmu. Voice yang tersedia:`);
-  for (const v of voices) console.error(`  - ${v.name} (${v.voice_id})`);
-  console.error(
-    `\nKalau "${voiceName}" adalah voice dari Voice Library, tambahkan dulu ke\nakunmu lewat website ElevenLabs (Voice Library → Add to my voices),\natau cek apakah paketmu mengizinkan voice library lewat API.`,
-  );
-  process.exit(1);
 }
 
 async function generateOne(apiKey, voiceId, scene, model, settings, outPath) {
@@ -112,11 +135,17 @@ async function generateOne(apiKey, voiceId, scene, model, settings, outPath) {
 
   if (!res.ok) {
     const body = await res.text().catch(() => "");
-    let hint = body.slice(0, 500);
+    // 401 = key tidak bisa dipakai (salah, atau kuota habis). Pemanggil
+    // akan mencoba key berikutnya kalau masih ada.
     if (res.status === 401) {
-      hint +=
-        "\n\nKemungkinan: API key salah, atau kuota karakter habis (quota_exceeded).\nCek sisa kuota di dashboard ElevenLabs.";
+      const err = new Error(`HTTP 401: ${body.slice(0, 300)}`);
+      err.isKeyError = true;
+      err.isQuota =
+        body.toLowerCase().includes("quota_exceeded") ||
+        body.toLowerCase().includes("quota");
+      throw err;
     }
+    let hint = body.slice(0, 500);
     if (res.status === 422) {
       hint +=
         "\n\nKemungkinan: voice/model ini tidak tersedia di paketmu lewat API\n(misal voice library di paket Free butuh Creator ke atas).";
@@ -183,15 +212,32 @@ async function main() {
   }
 
   const env = loadEnvFile(cwd);
-  const apiKey = process.env.ELEVENLABS_API_KEY || env.ELEVENLABS_API_KEY;
-  if (!apiKey) {
+  const keys = collectKeys(env);
+  if (keys.length === 0) {
     die(
-      "API key tidak ketemu.\nBuat key di ElevenLabs (Developers → API Keys), lalu simpan di file .env\n di C:\\Remotion:\n  ELEVENLABS_API_KEY=sk_...\nJangan kirim key ke siapa pun.",
+      "API key tidak ketemu.\nBuat key di ElevenLabs (Developers → API Keys), lalu simpan di file .env\n di C:\\Remotion:\n  ELEVENLABS_API_KEY=sk_...\nAtau beberapa key sekaligus:\n  ELEVENLABS_API_KEYS=sk_aaa,sk_bbb,sk_ccc\nJangan kirim key ke siapa pun.",
     );
   }
+  console.log(`Key tersedia: ${keys.length} (dipakai berurutan kalau ada yang habis)`);
 
-  const voice = await findVoiceId(apiKey, voiceName);
-  console.log(`Voice ketemu: ${voice.name} (${voice.voice_id})`);
+  // Cari key pertama yang punya voice ini. Voice dicari per akun karena
+  // tiap akun Free harus menambahkan Safure ke library-nya sendiri.
+  let keyIdx = -1;
+  let voice = null;
+  for (let i = 0; i < keys.length; i++) {
+    const v = await lookupVoice(keys[i], voiceName);
+    if (v) {
+      keyIdx = i;
+      voice = v;
+      break;
+    }
+  }
+  if (!voice) {
+    die(
+      `Voice "${voiceName}" tidak ketemu di ${keys.length === 1 ? "akunmu" : `satu pun dari ${keys.length} akunmu`}.\nTambahkan dulu voice itu ke library akunmu lewat website ElevenLabs\n(Voice Library → Add to my voices), lalu coba lagi.\nKalau voice library diblokir lewat API di paket Free, script akan\nmemberi error 422 saat generate — itu batasan paket, bukan bug script.`,
+    );
+  }
+  console.log(`Voice ketemu: ${voice.name} (${voice.voice_id}) — mulai dengan key #${keyIdx + 1}`);
 
   const audioDir = path.join(projectDir, "audio");
   fs.mkdirSync(audioDir, { recursive: true });
@@ -200,20 +246,53 @@ async function main() {
   for (const scene of scenes) {
     const outPath = path.join(audioDir, scene.file);
     process.stdout.write(`  ${scene.file} ... `);
-    const cost = await generateOne(
-      apiKey,
-      voice.voice_id,
-      scene,
-      model,
-      settings,
-      outPath,
-    );
-    totalCost += cost;
-    console.log(`OK (${cost} karakter)`);
+    let done = false;
+    while (!done) {
+      try {
+        const cost = await generateOne(
+          keys[keyIdx],
+          voice.voice_id,
+          scene,
+          model,
+          settings,
+          outPath,
+        );
+        totalCost += cost;
+        console.log(`OK (${cost} karakter) [key #${keyIdx + 1}]`);
+        done = true;
+      } catch (e) {
+        if (e && e.isKeyError) {
+          const reason = e.isQuota
+            ? "kuota habis"
+            : "key tidak bisa dipakai";
+          console.log(`\n    Key #${keyIdx + 1} ${reason}, pindah key...`);
+          // Cari key berikutnya yang punya voice ini.
+          let moved = false;
+          for (let j = keyIdx + 1; j < keys.length; j++) {
+            const v = await lookupVoice(keys[j], voiceName);
+            if (v) {
+              keyIdx = j;
+              voice = v;
+              moved = true;
+              break;
+            }
+          }
+          if (!moved) {
+            die(
+              `Semua ${keys.length} key sudah tidak bisa dipakai (kuota habis / key salah / voice tidak ada).\nTambah akun baru dan masukkan key-nya ke .env, atau tunggu reset bulanan.`,
+            );
+          }
+          process.stdout.write(`    lanjut ${scene.file} dengan key #${keyIdx + 1} ... `);
+          // Ulangi scene yang sama dengan key baru.
+        } else {
+          throw e;
+        }
+      }
+    }
   }
 
   console.log(`\n✅ Selesai: ${scenes.length} file di ${audioDir}`);
-  console.log(`Total biaya: ~${totalCost} karakter (dari kuota bulananmu).`);
+  console.log(`Total biaya: ~${totalCost} karakter (dari kuota bulanan akunmu).`);
   console.log("Lanjut: git add / commit / push, seperti biasa.\n");
 }
 
