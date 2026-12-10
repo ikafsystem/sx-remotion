@@ -56,7 +56,7 @@ const fs = require("fs");
 const path = require("path");
 
 const API_BASE = "https://api.elevenlabs.io/v1";
-const DEFAULT_MODEL = "eleven_multilingual_v2";
+const DEFAULT_MODEL = "eleven_v3";
 const DEFAULT_OUTPUT_FORMAT = "mp3_44100_128";
 
 function die(message) {
@@ -188,9 +188,9 @@ async function main() {
   const voiceName = manifest.voice || "Safure";
   const model = manifest.model || DEFAULT_MODEL;
   const settings = manifest.voice_settings || {
-    stability: 0.45,
+    stability: 0.5,
     similarity_boost: 0.75,
-    style: 0.35,
+    style: 0,
     use_speaker_boost: true,
     speed: 1.0,
   };
