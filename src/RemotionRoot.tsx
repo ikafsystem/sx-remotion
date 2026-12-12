@@ -68,6 +68,10 @@ import {
   SairenShortsRanking8,
   calculateMetadata as calculateRanking8Metadata,
 } from "./compositions/SairenShortsRanking8";
+import {
+  SairenShortsRanking9,
+  calculateMetadata as calculateRanking9Metadata,
+} from "./compositions/SairenShortsRanking9";
 import { FPS } from "./data/guitar";
 import { FPS as ANGKUNG_FPS } from "./data/angklung";
 import { FPS as QUEEN_FPS } from "./data/queen";
@@ -85,6 +89,7 @@ import { FPS as RANKING5_FPS } from "./data/ranking5";
 import { FPS as RANKING6_FPS } from "./data/ranking6";
 import { FPS as RANKING7_FPS } from "./data/ranking7";
 import { FPS as RANKING8_FPS } from "./data/ranking8";
+import { FPS as RANKING9_FPS } from "./data/ranking9";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -240,6 +245,15 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         fps={RANKING8_FPS}
         calculateMetadata={calculateRanking8Metadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsRanking9"
+        component={SairenShortsRanking9}
+        width={1080}
+        height={1920}
+        fps={RANKING9_FPS}
+        calculateMetadata={calculateRanking9Metadata}
         defaultProps={{ timings: [] }}
       />
     </>
