@@ -52,6 +52,22 @@ import {
   SairenShortsRanking4,
   calculateMetadata as calculateRanking4Metadata,
 } from "./compositions/SairenShortsRanking4";
+import {
+  SairenShortsRanking5,
+  calculateMetadata as calculateRanking5Metadata,
+} from "./compositions/SairenShortsRanking5";
+import {
+  SairenShortsRanking6,
+  calculateMetadata as calculateRanking6Metadata,
+} from "./compositions/SairenShortsRanking6";
+import {
+  SairenShortsRanking7,
+  calculateMetadata as calculateRanking7Metadata,
+} from "./compositions/SairenShortsRanking7";
+import {
+  SairenShortsRanking8,
+  calculateMetadata as calculateRanking8Metadata,
+} from "./compositions/SairenShortsRanking8";
 import { FPS } from "./data/guitar";
 import { FPS as ANGKUNG_FPS } from "./data/angklung";
 import { FPS as QUEEN_FPS } from "./data/queen";
@@ -65,6 +81,10 @@ import { FPS as RANKING1_FPS } from "./data/ranking1";
 import { FPS as RANKING2_FPS } from "./data/ranking2";
 import { FPS as RANKING3_FPS } from "./data/ranking3";
 import { FPS as RANKING4_FPS } from "./data/ranking4";
+import { FPS as RANKING5_FPS } from "./data/ranking5";
+import { FPS as RANKING6_FPS } from "./data/ranking6";
+import { FPS as RANKING7_FPS } from "./data/ranking7";
+import { FPS as RANKING8_FPS } from "./data/ranking8";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -184,6 +204,42 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         fps={RANKING4_FPS}
         calculateMetadata={calculateRanking4Metadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsRanking5"
+        component={SairenShortsRanking5}
+        width={1080}
+        height={1920}
+        fps={RANKING5_FPS}
+        calculateMetadata={calculateRanking5Metadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsRanking6"
+        component={SairenShortsRanking6}
+        width={1080}
+        height={1920}
+        fps={RANKING6_FPS}
+        calculateMetadata={calculateRanking6Metadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsRanking7"
+        component={SairenShortsRanking7}
+        width={1080}
+        height={1920}
+        fps={RANKING7_FPS}
+        calculateMetadata={calculateRanking7Metadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsRanking8"
+        component={SairenShortsRanking8}
+        width={1080}
+        height={1920}
+        fps={RANKING8_FPS}
+        calculateMetadata={calculateRanking8Metadata}
         defaultProps={{ timings: [] }}
       />
     </>

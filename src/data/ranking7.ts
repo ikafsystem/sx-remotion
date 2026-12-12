@@ -1,0 +1,156 @@
+export const FPS = 30;
+
+export const VIDEO_TITLE = "5 Tur Konser dengan Penghasilan Terbesar?!";
+
+export type ChibiSide = "left" | "right";
+
+/**
+ * Motion kinds reuse the Sayuran SceneCanvas (same layered-motion system:
+ * still-image sway + independent particles). The names are the Sayuran
+ * ones, the behaviour is generic.
+ */
+export type MotionKind =
+  | "stage"
+  | "soup"
+  | "workshop"
+  | "gallery"
+  | "leek"
+  | "world"
+  | "finale";
+
+export type SceneData = {
+  readonly id: number;
+  readonly name: string;
+  readonly hero: string;
+  readonly audio: string;
+  readonly expressionNumber: number;
+  readonly expressionFile: string;
+  readonly expressionName: string;
+  readonly chibiSide: ChibiSide;
+  readonly subtitle: string;
+  readonly highlight: string;
+  readonly motion: MotionKind;
+  readonly accent: string;
+  /** Small fact chip drawn in Remotion, never baked into the image. */
+  readonly label?: string;
+  /** Rank number (5..1) for rank scenes (2-6). Drawn as a RankBadge. */
+  readonly rank?: number;
+  /** Badge color for this rank (Sairen's decision 2026-12-10). */
+  readonly badgeColor?: string;
+};
+
+export const SCENES: readonly SceneData[] = [
+  {
+    id: 1,
+    name: "Hook",
+    hero: "projects/17/scenes/scene-01.webp",
+    audio: "projects/17/audio/narration-01.mp3",
+    expressionNumber: 1,
+    expressionFile: "01-menyapa.png",
+    expressionName: "Menyapa",
+    chibiSide: "left",
+    subtitle: "5 tur konser terbesar, siapa nomor 1?!",
+    highlight: "5 tur konser terbesar",
+    motion: "stage",
+    accent: "#F59E0B",
+  },
+  {
+    id: 2,
+    name: "Peringkat #5 — Ed Sheeran",
+    hero: "projects/17/scenes/scene-02.webp",
+    audio: "projects/17/audio/narration-02.mp3",
+    expressionNumber: 3,
+    expressionFile: "03-penasaran.png",
+    expressionName: "Penasaran",
+    chibiSide: "left",
+    subtitle: "Peringkat 5, Ed Sheeran!",
+    highlight: "Ed Sheeran",
+    motion: "stage",
+    accent: "#3B82F6",
+    label: "16 TRILIUN",
+    rank: 5,
+    badgeColor: "#3B82F6",
+  },
+  {
+    id: 3,
+    name: "Peringkat #4 — Elton John",
+    hero: "projects/17/scenes/scene-03.webp",
+    audio: "projects/17/audio/narration-03.mp3",
+    expressionNumber: 5,
+    expressionFile: "05-kagum.png",
+    expressionName: "Kagum",
+    chibiSide: "right",
+    subtitle: "Peringkat 4, Elton John!",
+    highlight: "Elton John",
+    motion: "stage",
+    accent: "#14B8A6",
+    label: "17 TRILIUN",
+    rank: 4,
+    badgeColor: "#14B8A6",
+  },
+  {
+    id: 4,
+    name: "Peringkat #3 — The Weeknd",
+    hero: "projects/17/scenes/scene-04.webp",
+    audio: "projects/17/audio/narration-04.mp3",
+    expressionNumber: 6,
+    expressionFile: "06-serius.png",
+    expressionName: "Serius",
+    chibiSide: "left",
+    subtitle: "Peringkat 3, The Weeknd!",
+    highlight: "The Weeknd",
+    motion: "stage",
+    accent: "#F97316",
+    label: "24 TRILIUN",
+    rank: 3,
+    badgeColor: "#F97316",
+  },
+  {
+    id: 5,
+    name: "Peringkat #2 — Coldplay",
+    hero: "projects/17/scenes/scene-05.webp",
+    audio: "projects/17/audio/narration-05.mp3",
+    expressionNumber: 2,
+    expressionFile: "02-menjelaskan.png",
+    expressionName: "Menjelaskan",
+    chibiSide: "left",
+    subtitle: "Peringkat 2, Coldplay!",
+    highlight: "Coldplay",
+    motion: "stage",
+    accent: "#E10600",
+    label: "28 TRILIUN",
+    rank: 2,
+    badgeColor: "#E10600",
+  },
+  {
+    id: 6,
+    name: "Peringkat #1 — Taylor Swift",
+    hero: "projects/17/scenes/scene-06.webp",
+    audio: "projects/17/audio/narration-06.mp3",
+    expressionNumber: 11,
+    expressionFile: "11-menunjuk-konten.png",
+    expressionName: "Menunjuk Konten",
+    chibiSide: "right",
+    subtitle: "Peringkat 1, Taylor Swift!",
+    highlight: "Taylor Swift",
+    motion: "world",
+    accent: "#F59E0B",
+    label: "38 TRILIUN",
+    rank: 1,
+    badgeColor: "#F59E0B",
+  },
+  {
+    id: 7,
+    name: "Penutup — Taylor Swift juaranya",
+    hero: "projects/17/scenes/scene-07.webp",
+    audio: "projects/17/audio/narration-07.mp3",
+    expressionNumber: 12,
+    expressionFile: "12-penutup-cta.png",
+    expressionName: "Penutup CTA",
+    chibiSide: "left",
+    subtitle: "Taylor Swift 38 triliun, juaranya!",
+    highlight: "38 triliun",
+    motion: "finale",
+    accent: "#F59E0B",
+  },
+];
