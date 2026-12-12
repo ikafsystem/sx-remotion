@@ -125,8 +125,8 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
         <div
           style={{
             position: "absolute",
-            left: 48,
-            top: 916,
+            left: 60,
+            top: 1008,
             height: 52,
             display: "flex",
             alignItems: "center",
