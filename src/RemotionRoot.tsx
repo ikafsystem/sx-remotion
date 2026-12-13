@@ -72,6 +72,18 @@ import {
   SairenShortsRanking9,
   calculateMetadata as calculateRanking9Metadata,
 } from "./compositions/SairenShortsRanking9";
+import {
+  SairenShortsRanking10,
+  calculateMetadata as calculateRanking10Metadata,
+} from "./compositions/SairenShortsRanking10";
+import {
+  SairenShortsRanking11,
+  calculateMetadata as calculateRanking11Metadata,
+} from "./compositions/SairenShortsRanking11";
+import {
+  SairenShortsRanking12,
+  calculateMetadata as calculateRanking12Metadata,
+} from "./compositions/SairenShortsRanking12";
 import { FPS } from "./data/guitar";
 import { FPS as ANGKUNG_FPS } from "./data/angklung";
 import { FPS as QUEEN_FPS } from "./data/queen";
@@ -90,6 +102,9 @@ import { FPS as RANKING6_FPS } from "./data/ranking6";
 import { FPS as RANKING7_FPS } from "./data/ranking7";
 import { FPS as RANKING8_FPS } from "./data/ranking8";
 import { FPS as RANKING9_FPS } from "./data/ranking9";
+import { FPS as RANKING10_FPS } from "./data/ranking10";
+import { FPS as RANKING11_FPS } from "./data/ranking11";
+import { FPS as RANKING12_FPS } from "./data/ranking12";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -254,6 +269,33 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         fps={RANKING9_FPS}
         calculateMetadata={calculateRanking9Metadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsRanking10"
+        component={SairenShortsRanking10}
+        width={1080}
+        height={1920}
+        fps={RANKING10_FPS}
+        calculateMetadata={calculateRanking10Metadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsRanking11"
+        component={SairenShortsRanking11}
+        width={1080}
+        height={1920}
+        fps={RANKING11_FPS}
+        calculateMetadata={calculateRanking11Metadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsRanking12"
+        component={SairenShortsRanking12}
+        width={1080}
+        height={1920}
+        fps={RANKING12_FPS}
+        calculateMetadata={calculateRanking12Metadata}
         defaultProps={{ timings: [] }}
       />
     </>

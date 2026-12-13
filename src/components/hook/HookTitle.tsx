@@ -6,7 +6,7 @@ export type HookLine = {
   readonly accent?: boolean;
 };
 
-export type HookLogo = "spotify" | "youtube";
+export type HookLogo = "spotify" | "youtube" | "instagram";
 
 /**
  * Big hook title for scene 1 (locked by Sairen 2026-12-12): topic lines in
@@ -30,6 +30,23 @@ const YoutubeMark: React.FC<{ size: number }> = ({ size }) => (
   <svg width={size} height={size * 0.72} viewBox="0 0 100 72">
     <rect x="2" y="2" width="96" height="68" rx="16" fill="#FF0000" />
     <path d="M 42 22 L 68 36 L 42 50 Z" fill="#FFFFFF" />
+  </svg>
+);
+
+const InstagramMark: React.FC<{ size: number }> = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stopColor="#FEDA75" />
+        <stop offset="35%" stopColor="#FA7E1E" />
+        <stop offset="65%" stopColor="#D62976" />
+        <stop offset="100%" stopColor="#4F5BD5" />
+      </linearGradient>
+    </defs>
+    <rect x="4" y="4" width="92" height="92" rx="26" fill="url(#ig-grad)" />
+    <rect x="24" y="24" width="52" height="52" rx="15" fill="none" stroke="#FFFFFF" strokeWidth="6" />
+    <circle cx="50" cy="50" r="13" fill="none" stroke="#FFFFFF" strokeWidth="6" />
+    <circle cx="68" cy="32" r="4.5" fill="#FFFFFF" />
   </svg>
 );
 
@@ -70,7 +87,13 @@ export const HookTitle: React.FC<{
     >
       {logo ? (
         <div style={{ marginBottom: 16, filter: "drop-shadow(0 6px 14px rgba(0,0,0,0.45))" }}>
-          {logo === "spotify" ? <SpotifyMark size={96} /> : <YoutubeMark size={110} />}
+          {logo === "spotify" ? (
+            <SpotifyMark size={96} />
+          ) : logo === "instagram" ? (
+            <InstagramMark size={96} />
+          ) : (
+            <YoutubeMark size={110} />
+          )}
         </div>
       ) : null}
       {lines.map((line, i) => {
