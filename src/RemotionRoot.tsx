@@ -88,6 +88,11 @@ import {
   SairenShortsCerita1,
   calculateMetadata as calculateCerita1Metadata,
 } from "./compositions/SairenShortsCerita1";
+import {
+  PuppetDemo,
+  PUPPET_DEMO_FPS,
+  PUPPET_DEMO_FRAMES,
+} from "./compositions/PuppetDemo";
 import { FPS } from "./data/guitar";
 import { FPS as ANGKUNG_FPS } from "./data/angklung";
 import { FPS as QUEEN_FPS } from "./data/queen";
@@ -311,6 +316,14 @@ export const RemotionRoot: React.FC = () => {
         fps={CERITA1_FPS}
         calculateMetadata={calculateCerita1Metadata}
         defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="PuppetDemo"
+        component={PuppetDemo}
+        width={1080}
+        height={1920}
+        fps={PUPPET_DEMO_FPS}
+        durationInFrames={PUPPET_DEMO_FRAMES}
       />
     </>
   );
