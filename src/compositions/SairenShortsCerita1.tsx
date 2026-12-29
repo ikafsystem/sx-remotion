@@ -17,6 +17,10 @@ import { SubscribeArrow } from "../components/angklung/SubscribeArrow";
 import { RankBadge } from "../components/ranking1/RankBadge";
 import { HookTitle } from "../components/hook/HookTitle";
 import { FPS, SCENES, type SceneData } from "../data/cerita1";
+import {
+  LivingEffects,
+  cameraTransform,
+} from "../components/cerita/LivingEffects";
 
 export type SceneTiming = {
   readonly from: number;
@@ -83,18 +87,27 @@ const Scene: React.FC<{ scene: SceneData; timing: SceneTiming }> = ({
   scene,
   timing,
 }) => {
+  const frame = useCurrentFrame();
+  const chibiBounce = Math.abs(Math.sin(frame / 7.5)) * -26;
   return (
     <Sequence
       name={`Scene ${scene.id} — ${scene.name}`}
       from={timing.from}
       durationInFrames={timing.durationInFrames}
     >
-      <SceneCanvas
-        src={staticFile(scene.hero)}
-        motion={scene.motion}
-        accent={scene.accent}
-        label={scene.label}
-      />
+      <AbsoluteFill
+        style={{
+          transform: cameraTransform(scene.id, frame, timing.durationInFrames),
+        }}
+      >
+        <SceneCanvas
+          src={staticFile(scene.hero)}
+          motion={scene.motion}
+          accent={scene.accent}
+          label={scene.label}
+        />
+      </AbsoluteFill>
+      <LivingEffects sceneId={scene.id} />
       {scene.rank && scene.badgeColor ? (
         <RankBadge rank={scene.rank} color={scene.badgeColor} />
       ) : null}
@@ -107,10 +120,12 @@ const Scene: React.FC<{ scene: SceneData; timing: SceneTiming }> = ({
         accent={scene.accent}
         side={scene.chibiSide}
       />
-      <ChibiCharacter
-        src={staticFile(`assets/chibi/${scene.expressionFile}`)}
-        side={scene.chibiSide}
-      />
+      <AbsoluteFill style={{ transform: `translateY(${chibiBounce}px)` }}>
+        <ChibiCharacter
+          src={staticFile(`assets/chibi/${scene.expressionFile}`)}
+          side={scene.chibiSide}
+        />
+      </AbsoluteFill>
       {scene.id === 7 ? (
         <SubscribeArrow sceneDurationInFrames={timing.durationInFrames} />
       ) : null}
