@@ -17,7 +17,7 @@ const SEG = 75; // 2.5s each
 type Seg = {
   label: string;
   vfx: readonly VfxKind[];
-  angle: "wide" | "closeup" | "pov" | "low";
+  angle: "wide" | "closeup" | "low";
   living?: number;
 };
 
@@ -29,7 +29,7 @@ const SEGS: readonly Seg[] = [
   { label: "5. Hati melayang (romantis)", vfx: ["hearts", "vignetteWarm"], angle: "closeup" },
   { label: "6. Speed lines (momen kaget)", vfx: ["speedLines"], angle: "closeup" },
   { label: "7. Debu emas (nostalgia warung)", vfx: ["dust", "vignetteWarm"], angle: "low" },
-  { label: "8. Vignette horor bernapas", vfx: ["vignetteHorror", "moonlight"], angle: "pov" },
+  { label: "8. Vignette horor bernapas", vfx: ["vignetteHorror", "moonlight"], angle: "wide" },
 ];
 
 export const VFX_DEMO_FRAMES = SEG * SEGS.length;
@@ -42,8 +42,6 @@ const Stage: React.FC<{ seg: Seg }> = ({ seg }) => {
       ? `scale(${interpolate(frame, [0, SEG], [1.55, 1.75])}) translate(-120px, 190px)`
       : seg.angle === "low"
         ? `scale(1.25) translateY(150px)`
-        : seg.angle === "pov"
-          ? `scale(1.1) translateY(-40px)`
           : `scale(${interpolate(frame, [0, SEG], [1.14, 1.06])})`;
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#14102a" }}>
@@ -93,21 +91,6 @@ const Stage: React.FC<{ seg: Seg }> = ({ seg }) => {
         </div>
       ) : null}
       <Vfx kinds={seg.vfx} />
-      {seg.angle === "pov" ? (
-        <CanvasImage
-          name="sairen-belakang"
-          src={staticFile("projects/24/puppet/sairen-belakang.png")}
-          style={{
-            position: "absolute",
-            height: 1250,
-            width: "auto",
-            left: -190,
-            bottom: -260,
-            transform: `translateY(${Math.abs(Math.sin(frame / 7.5)) * -16}px)`,
-            filter: "brightness(0.55) drop-shadow(0 0 34px rgba(0,0,0,0.65))",
-          }}
-        />
-      ) : null}
       <div
         style={{
           position: "absolute",
