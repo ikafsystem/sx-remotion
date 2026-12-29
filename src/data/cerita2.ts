@@ -82,7 +82,7 @@ export const SCENES: readonly PuppetScene[] = [
     nenek: true,
     band: true,
     crowd: true,
-    effects: 2,
+    effects: 6,
     punch: true,
   },
   {
@@ -97,7 +97,7 @@ export const SCENES: readonly PuppetScene[] = [
     nenek: true,
     band: true,
     crowd: true,
-    effects: 2,
+    effects: 6,
     punch: false,
   },
   {

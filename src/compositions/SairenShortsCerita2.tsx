@@ -5,6 +5,7 @@ import type { CalculateMetadataFunction } from "remotion";
 import {
   AbsoluteFill,
   CanvasImage,
+  Img,
   Sequence,
   interpolate,
   spring,
@@ -109,7 +110,13 @@ const Puppet: React.FC<{
 const Crowd: React.FC<{ energy: number }> = ({ energy }) => {
   const frame = useCurrentFrame();
   return (
-    <AbsoluteFill style={{ zIndex: 8, pointerEvents: "none" }}>
+    <AbsoluteFill
+      style={{
+        zIndex: 8,
+        pointerEvents: "none",
+        filter: "drop-shadow(0 -8px 14px rgba(255,196,110,0.4))",
+      }}
+    >
       {Array.from({ length: 9 }).map((_, i) => {
         const jump =
           Math.abs(Math.sin(frame / 6.5 + i * 1.3)) * -36 * energy;
@@ -130,7 +137,7 @@ const Crowd: React.FC<{ energy: number }> = ({ energy }) => {
                 width: 92,
                 height: 92,
                 borderRadius: "50%",
-                backgroundColor: "#1b1430",
+                backgroundColor: "#33265e",
                 margin: "0 auto",
               }}
             />
@@ -139,7 +146,7 @@ const Crowd: React.FC<{ energy: number }> = ({ energy }) => {
                 width: 150,
                 height: 150,
                 borderRadius: "60px 60px 0 0",
-                backgroundColor: "#1b1430",
+                backgroundColor: "#33265e",
                 marginTop: -18,
               }}
             />
@@ -151,7 +158,7 @@ const Crowd: React.FC<{ energy: number }> = ({ energy }) => {
                 width: 16,
                 height: 86,
                 borderRadius: 8,
-                backgroundColor: "#1b1430",
+                backgroundColor: "#33265e",
                 transform: `rotate(${Math.sin(frame / 5 + i) * 24 * energy}deg)`,
                 transformOrigin: "bottom center",
               }}
@@ -210,14 +217,14 @@ const Scene: React.FC<{ scene: PuppetScene; timing: SceneTiming }> = ({
       <AbsoluteFill
         style={{ transform: `scale(${camScale}) translateX(${camX}px)` }}
       >
-        <CanvasImage
-          name="bg"
+        <Img
           src={staticFile("projects/24/puppet/bg-nikahan.webp")}
           style={{
             position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
+            left: -170,
+            top: -240,
+            width: 1420,
+            height: 2400,
             objectFit: "cover",
           }}
         />
