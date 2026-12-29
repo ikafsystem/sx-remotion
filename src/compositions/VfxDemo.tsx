@@ -94,16 +94,17 @@ const Stage: React.FC<{ seg: Seg }> = ({ seg }) => {
       ) : null}
       <Vfx kinds={seg.vfx} />
       {seg.angle === "pov" ? (
-        <div
+        <CanvasImage
+          name="sairen-belakang"
+          src={staticFile("projects/24/puppet/sairen-belakang.png")}
           style={{
             position: "absolute",
-            left: -140,
-            bottom: -320,
-            width: 760,
-            height: 900,
-            borderRadius: "50% 50% 0 0",
-            backgroundColor: "rgba(8,6,18,0.92)",
-            filter: "blur(3px)",
+            height: 1250,
+            width: "auto",
+            left: -190,
+            bottom: -260,
+            transform: `translateY(${Math.abs(Math.sin(frame / 7.5)) * -16}px)`,
+            filter: "brightness(0.55) drop-shadow(0 0 34px rgba(0,0,0,0.65))",
           }}
         />
       ) : null}

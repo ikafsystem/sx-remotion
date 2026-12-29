@@ -64,11 +64,11 @@ export const StageSmoke: React.FC<{ tint?: string }> = ({
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
-      {Array.from({ length: 14 }).map((_, i) => {
+      {Array.from({ length: 24 }).map((_, i) => {
         const speed = 0.7 + seeded(i, 31) * 1.1;
         const x = ((seeded(i, 32) * 1600 + frame * speed) % 1600) - 300;
-        const y = 1420 + seeded(i, 33) * 320 + Math.sin(frame / 40 + i) * 16;
-        const size = 340 + seeded(i, 34) * 380;
+        const y = 1280 + seeded(i, 33) * 460 + Math.sin(frame / 40 + i) * 16;
+        const size = 460 + seeded(i, 34) * 520;
         return (
           <div
             key={i}
@@ -79,7 +79,7 @@ export const StageSmoke: React.FC<{ tint?: string }> = ({
               width: size,
               height: size * 0.42,
               borderRadius: "50%",
-              background: `radial-gradient(ellipse at center, ${tint}0.30), ${tint}0) 70%)`,
+              background: `radial-gradient(ellipse at center, ${tint}0.52), ${tint}0) 70%)`,
               filter: "blur(6px)",
             }}
           />
