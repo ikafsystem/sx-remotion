@@ -104,6 +104,16 @@ import {
 } from "./compositions/SairenShortsCerita3";
 import { FPS as CERITA3_FPS } from "./data/cerita3";
 import {
+  SairenShortsCerita4,
+  calculateMetadata as calculateCerita4Metadata,
+} from "./compositions/SairenShortsCerita4";
+import { FPS as CERITA4_FPS } from "./data/cerita4";
+import {
+  SairenShortsCerita5,
+  calculateMetadata as calculateCerita5Metadata,
+} from "./compositions/SairenShortsCerita5";
+import { FPS as CERITA5_FPS } from "./data/cerita5";
+import {
   VfxDemo,
   VFX_DEMO_FPS,
   VFX_DEMO_FRAMES,
@@ -356,6 +366,24 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         fps={CERITA3_FPS}
         calculateMetadata={calculateCerita3Metadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsCerita4"
+        component={SairenShortsCerita4}
+        width={1080}
+        height={1920}
+        fps={CERITA4_FPS}
+        calculateMetadata={calculateCerita4Metadata}
+        defaultProps={{ timings: [] }}
+      />
+      <Composition
+        id="SairenShortsCerita5"
+        component={SairenShortsCerita5}
+        width={1080}
+        height={1920}
+        fps={CERITA5_FPS}
+        calculateMetadata={calculateCerita5Metadata}
         defaultProps={{ timings: [] }}
       />
       <Composition
