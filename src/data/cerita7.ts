@@ -1,0 +1,12 @@
+/** Cerita Fiktif #7 (project 29): "Manggung di Tengah Sawah?!" Sawah panen raya, campuran, flanel biru, VFX moonlight+fireflies. */
+export const FPS = 30;
+export type PuppetScene = { readonly id:number; readonly audio:string; readonly subtitle:string; readonly highlight:string; readonly accent:string; readonly expressionFile:string; readonly chibiSide:"left"|"right"; readonly hookLines?:readonly string[]; readonly band:boolean; readonly crowd:boolean; readonly special:boolean; readonly specialEnergy:number; readonly punch:boolean };
+export const SCENES: readonly PuppetScene[] = [
+ {id:1,audio:"projects/29/audio/narration-01.mp3",subtitle:"Panggung papan di atas lumpur sawah!",highlight:"di atas lumpur",accent:"#E10600",expressionFile:"04-kaget.png",chibiSide:"left",hookLines:["MANGGUNG DI","TENGAH SAWAH","PANEN RAYA?!"],band:true,crowd:false,special:false,specialEnergy:0.6,punch:false},
+ {id:2,audio:"projects/29/audio/narration-02.mp3",subtitle:"Penonton petani duduk di pematang",highlight:"duduk di pematang",accent:"#F59E0B",expressionFile:"02-menjelaskan.png",chibiSide:"left",band:true,crowd:true,special:false,specialEnergy:0.6,punch:false},
+ {id:3,audio:"projects/29/audio/narration-03.mp3",subtitle:"Kaki drummer ambles ke lumpur!",highlight:"ambles ke lumpur",accent:"#F97316",expressionFile:"07-tertawa.png",chibiSide:"right",band:true,crowd:true,special:false,specialEnergy:0.8,punch:true},
+ {id:4,audio:"projects/29/audio/narration-04.mp3",subtitle:"Bebek lewat kayak lagi parade!",highlight:"kayak lagi parade",accent:"#14B8A6",expressionFile:"04-kaget.png",chibiSide:"left",band:true,crowd:true,special:true,specialEnergy:1.1,punch:true},
+ {id:5,audio:"projects/29/audio/narration-05.mp3",subtitle:"Bulan naik, kunang-kunang beterbangan",highlight:"kunang-kunang",accent:"#7AB8FF",expressionFile:"10-menikmati-musik.png",chibiSide:"left",band:true,crowd:true,special:false,specialEnergy:0.5,punch:false},
+ {id:6,audio:"projects/29/audio/narration-06.mp3",subtitle:"Dibayar sekarung beras dan pisang!",highlight:"sekarung beras",accent:"#F59E0B",expressionFile:"05-kagum.png",chibiSide:"right",band:true,crowd:true,special:true,specialEnergy:0.9,punch:true},
+ {id:7,audio:"projects/29/audio/narration-07.mp3",subtitle:"Panggung terbaik bukan yang mewah. Subscribe ya!",highlight:"Subscribe",accent:"#E10600",expressionFile:"12-penutup-cta.png",chibiSide:"left",band:true,crowd:true,special:false,specialEnergy:0.8,punch:false},
+];
