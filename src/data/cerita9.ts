@@ -1,0 +1,12 @@
+/** Cerita Fiktif #9 (project 31): "Penontonnya Cuma Satu Orang?!" Panggung kecil sepi, campuran, varsity marun, VFX vignetteWarm+dust. */
+export const FPS = 30;
+export type PuppetScene = { readonly id:number; readonly audio:string; readonly subtitle:string; readonly highlight:string; readonly accent:string; readonly expressionFile:string; readonly chibiSide:"left"|"right"; readonly hookLines?:readonly string[]; readonly band:boolean; readonly crowd:boolean; readonly special:boolean; readonly specialEnergy:number; readonly punch:boolean };
+export const SCENES: readonly PuppetScene[] = [
+ {id:1,audio:"projects/31/audio/narration-01.mp3",subtitle:"Penontonnya cuma satu orang!",highlight:"satu orang",accent:"#E10600",expressionFile:"04-kaget.png",chibiSide:"left",hookLines:["PENONTONNYA","CUMA SATU","ORANG DOANG?!"],band:true,crowd:false,special:true,specialEnergy:0.6,punch:false},
+ {id:2,audio:"projects/31/audio/narration-02.mp3",subtitle:"Tepuk tangannya paling semangat",highlight:"paling semangat",accent:"#F59E0B",expressionFile:"02-menjelaskan.png",chibiSide:"left",band:true,crowd:false,special:true,specialEnergy:0.9,punch:false},
+ {id:3,audio:"projects/31/audio/narration-03.mp3",subtitle:"Request lagu pernikahannya dulu",highlight:"lagu pernikahannya",accent:"#F97316",expressionFile:"03-penasaran.png",chibiSide:"right",band:true,crowd:false,special:true,specialEnergy:0.6,punch:true},
+ {id:4,audio:"projects/31/audio/narration-04.mp3",subtitle:"Konser buat satu hati",highlight:"satu hati",accent:"#14B8A6",expressionFile:"10-menikmati-musik.png",chibiSide:"left",band:true,crowd:false,special:true,specialEnergy:0.7,punch:false},
+ {id:5,audio:"projects/31/audio/narration-05.mp3",subtitle:"Malam ini dia tidak sendirian",highlight:"tidak sendirian",accent:"#7AB8FF",expressionFile:"08-sedih.png",chibiSide:"left",band:true,crowd:false,special:true,specialEnergy:0.5,punch:true},
+ {id:6,audio:"projects/31/audio/narration-06.mp3",subtitle:"Besoknya bawa lima temannya!",highlight:"lima temannya",accent:"#F59E0B",expressionFile:"05-kagum.png",chibiSide:"right",band:true,crowd:true,special:true,specialEnergy:1.0,punch:true},
+ {id:7,audio:"projects/31/audio/narration-07.mp3",subtitle:"Satu penonton bisa jadi awal segalanya. Subscribe ya!",highlight:"Subscribe",accent:"#E10600",expressionFile:"12-penutup-cta.png",chibiSide:"left",band:true,crowd:true,special:true,specialEnergy:0.9,punch:false},
+];

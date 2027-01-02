@@ -1,0 +1,12 @@
+/** Cerita Fiktif #8 (project 30): "Drummer Ketiduran di Panggung?!" Panggung desa, campuran, batik ungu, VFX strobe+smoke. */
+export const FPS = 30;
+export type PuppetScene = { readonly id:number; readonly audio:string; readonly subtitle:string; readonly highlight:string; readonly accent:string; readonly expressionFile:string; readonly chibiSide:"left"|"right"; readonly hookLines?:readonly string[]; readonly band:boolean; readonly crowd:boolean; readonly special:boolean; readonly specialEnergy:number; readonly punch:boolean };
+export const SCENES: readonly PuppetScene[] = [
+ {id:1,audio:"projects/30/audio/narration-01.mp3",subtitle:"Drummer ketiduran di tengah lagu!",highlight:"ketiduran",accent:"#E10600",expressionFile:"04-kaget.png",chibiSide:"left",hookLines:["DRUMMER","KETIDURAN DI","TENGAH LAGU?!"],band:true,crowd:true,special:true,specialEnergy:0.25,punch:false},
+ {id:2,audio:"projects/30/audio/narration-02.mp3",subtitle:"Kepalanya hampir nyium snare drum",highlight:"nyium snare drum",accent:"#F59E0B",expressionFile:"03-penasaran.png",chibiSide:"left",band:true,crowd:true,special:true,specialEnergy:0.2,punch:true},
+ {id:3,audio:"projects/30/audio/narration-03.mp3",subtitle:"Bassist panik, penonton tepuk tangan",highlight:"tepuk tangan",accent:"#F97316",expressionFile:"07-tertawa.png",chibiSide:"right",band:true,crowd:true,special:true,specialEnergy:0.25,punch:false},
+ {id:4,audio:"projects/30/audio/narration-04.mp3",subtitle:"Bangun bang, lagunya mau habis!",highlight:"Bangun bang",accent:"#14B8A6",expressionFile:"04-kaget.png",chibiSide:"left",band:true,crowd:true,special:true,specialEnergy:1.3,punch:true},
+ {id:5,audio:"projects/30/audio/narration-05.mp3",subtitle:"Gebukan kagetnya pas sama ending!",highlight:"pas sama ending",accent:"#7AB8FF",expressionFile:"05-kagum.png",chibiSide:"left",band:true,crowd:true,special:true,specialEnergy:1.2,punch:true},
+ {id:6,audio:"projects/30/audio/narration-06.mp3",subtitle:"Mimpinya main di stadion!",highlight:"di stadion",accent:"#F59E0B",expressionFile:"07-tertawa.png",chibiSide:"right",band:true,crowd:true,special:true,specialEnergy:0.7,punch:false},
+ {id:7,audio:"projects/30/audio/narration-07.mp3",subtitle:"Kesalahan lucu jadi yang terbaik. Subscribe ya!",highlight:"Subscribe",accent:"#E10600",expressionFile:"12-penutup-cta.png",chibiSide:"left",band:true,crowd:true,special:true,specialEnergy:0.9,punch:false},
+];
